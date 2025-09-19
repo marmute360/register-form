@@ -1,0 +1,119 @@
+@use '../styles.scss' as *;
+
+.app-header {
+  background-color: #3C3559;
+  color: white;
+  padding: 20px 0;
+  position: relative;
+  width: 100%;
+  top: 0;
+  margin-bottom: 2%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+}
+
+.app-logo svg {
+    width: 156px;
+    height: 58px;
+  margin-right: 10px;  
+}
+
+
+/* FOOTER */
+.app-footer {
+  background-color: #f3f4f6; 
+  color: #333;  
+  padding: 20px 0;
+  text-align: center;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  margin-top: 7%;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-text {
+  font-size: 1em;
+  margin: 0;
+}
+
+.footer-date {
+  font-size: 0.9em;
+  color: #777;
+  margin-top: 5px;
+}
+
+
+@media (max-width: 768px) {
+  /* HEADER */
+  .app-header {
+    padding: 10px 0;
+  }
+
+  .header-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .app-nav {
+    margin-top: 10px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-link {
+    margin-left: 0;
+    margin-top: 10px; 
+  }
+
+  /* FOOTER */
+  .footer-container {
+    padding: 0 10px;
+  }
+
+  .footer-text, .footer-date {
+    font-size: 0.9em;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 8px 0;
+  }
+
+  .header-container {
+    padding: 0 10px;
+  }
+
+  .nav-link {
+    font-size: 1em;
+    margin-top: 8px;
+  }
+
+  .footer-text {
+    font-size: 0.8em;
+  }
+
+  .footer-date {
+    font-size: 0.8em;
+  }
+}

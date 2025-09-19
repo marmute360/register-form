@@ -1,0 +1,65 @@
+@use '../../../../styles.scss' as *;
+
+
+/* Contêiner principal */
+.summary-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: #ffffff;  
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+/* Cabeçalhos do Summary */
+.summary-card__header {
+  background-color: #f3f4f6;  
+  padding: 10px 20px;
+  border-radius: 4px;
+}
+
+.summary-card__title {
+  font-size: 1.5em;
+  color: $text-color;  
+}
+
+/* Seções do Summary */
+.summary-card__section {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd; 
+}
+
+.summary-card__section-title {
+  font-size: 1.2em;
+  color: $primary-color; 
+}
+
+.summary-card__section-item {
+  font-size: 1em;
+  color: $text-color;  
+}
+
+/* Botão do Summary */
+.summary-card__button {
+  background-color: $primary-color;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.summary-card__button:hover {
+  background-color: $secondary-color; 
+}
+
+.summary-card__button[disabled] {
+  background-color: #cccccc;  
+}
+
+mat-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}

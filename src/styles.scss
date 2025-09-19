@@ -1,1 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+$primary-color: #5C4D7D;  
+$secondary-color: #3C3559; 
+$bg-color: #f9f9f9; 
+$text-color: #333;  
+$error-color: #E74C3C;  
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: $bg-color;
+  margin: 0;
+  padding: 0;
+  display: flex;
+   min-height: 100%;
+  flex-direction: column;
+  color: $text-color;
+}
+
+
+

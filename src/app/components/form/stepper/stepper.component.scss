@@ -1,0 +1,89 @@
+@use '../../../../styles.scss' as *;
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: $bg-color;
+  margin: 0;
+  padding: 0;
+  color: $text-color;
+}
+
+/* Stepper */
+.form-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.stepper {
+  width: 100%;
+}
+
+.stepper__step {
+  background-color: #fff;  
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.stepper__step-header {
+  background-color: #f3f4f6;
+  padding: 10px 20px;
+  border-radius: 4px;
+}
+
+.stepper__step-title {
+  font-size: 1.5em;
+  color: $text-color;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+mat-error {
+  font-size: 0.9em;
+  color: $error-color;  
+}
+
+.stepper__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.stepper__button {
+  background-color: $primary-color;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.stepper__button:hover {
+  background-color: $secondary-color;  
+}
+
+.stepper__button[disabled] {
+  background-color: #cccccc;  
+}
+
+
+@media (max-width: 768px) {
+  .stepper__step {
+    padding: 15px;
+  }
+
+  .stepper__step-header {
+    padding: 10px;
+  }
+
+  .stepper__button {
+    width: 100%;
+    font-size: 1.2em;
+  }
+}

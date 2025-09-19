@@ -1,0 +1,35 @@
+<mat-card class="summary-card">
+  <mat-card-header class="summary-card__header">
+    <mat-card-title class="summary-card__title">Resumo dos Dados Preenchidos</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content class="summary-card__content">
+    <section class="summary-card__section">
+      <h3 class="summary-card__section-title">Dados Pessoais</h3>
+      <p class="summary-card__section-item"><strong>Nome Completo:</strong> {{ personalData.fullName }}</p>
+      <p class="summary-card__section-item"><strong>Telefone:</strong> {{ personalData.phone }}</p>
+      <p class="summary-card__section-item"><strong>Data de Nascimento:</strong> {{ personalData.bornDate }}</p>
+      <p class="summary-card__section-item"><strong>CPF:</strong> {{ personalData.cpf }}</p>
+    </section>
+
+    <section class="summary-card__section">
+      <h3 class="summary-card__section-title">Endereço Residencial</h3>
+      <p class="summary-card__section-item"><strong>Endereço:</strong> {{ residentialData.street }}</p>
+      <p class="summary-card__section-item"><strong>Bairro:</strong> {{ residentialData.district }}</p>
+      <p class="summary-card__section-item"><strong>Cidade:</strong> {{ residentialData.city }}</p>
+      <p class="summary-card__section-item"><strong>Estado:</strong> {{ residentialData.state }}</p>
+      <p class="summary-card__section-item"><strong>CEP:</strong> {{ residentialData.cep }}</p>
+    </section>
+
+    <section class="summary-card__section">
+      <h3 class="summary-card__section-title">Dados Profissionais</h3>
+      <p class="summary-card__section-item"><strong>Profissão:</strong> {{ professionalData.professionName }}</p>
+      <p class="summary-card__section-item"><strong>Empresa:</strong> {{ professionalData.company }}</p>
+      <p class="summary-card__section-item"><strong>Salário:</strong> {{ professionalData.wage }}</p>
+    </section>
+  </mat-card-content>
+
+  <mat-card-actions class="summary-card__actions">
+    <button mat-raised-button color="primary" class="summary-card__button" (click)="exportToPDF()">Exportar para PDF</button>
+  </mat-card-actions>
+</mat-card>
