@@ -1,4 +1,4 @@
-# **Projeto de Cadastro **
+# **Projeto de Cadastro** 
 
 Este projeto foi desenvolvido para **gestão de cadastros** de informações pessoais, residenciais e profissionais, utilizando o **Angular** como framework, **NgRx** para gerenciamento de estado e **Material Design** para a interface de usuário. A aplicação permite a coleta de dados em etapas e oferece uma interface amigável com validações de formulário e navegação passo a passo.
 
@@ -28,7 +28,7 @@ Antes de começar, é necessário ter o **Node.js** instalado na sua máquina. V
 ```bash
 node -v
 ```
-
+**obs**: Foi utilizado a versão `v20.10.0`
 ## 1. Clonar o Repositório
 
   Clone este repositório para sua máquina local:
