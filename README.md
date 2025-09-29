@@ -1,59 +1,83 @@
-# FormChallenge
+# **Projeto de Cadastro** 
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.13.
+Este projeto foi desenvolvido para **gestão de cadastros** de informações pessoais, residenciais e profissionais, utilizando o **Angular** como framework, **NgRx** para gerenciamento de estado e **Material Design** para a interface de usuário. A aplicação permite a coleta de dados em etapas e oferece uma interface amigável com validações de formulário e navegação passo a passo.
 
-## Development server
+## **Tecnologias Utilizadas**
 
-To start a local development server, run:
+- **Angular**: Framework JavaScript para criação de aplicações web dinâmicas.
+- **NgRx**: Biblioteca para gerenciamento de estado baseada em **Redux**.
+- **Angular Material**: Biblioteca de componentes UI para Angular, seguindo as diretrizes de Material Design.
+- **jsPDF**: Biblioteca para geração de arquivos PDF diretamente do navegador.
+- **Vercel**: Plataforma para deployda aplicação (front-end).
+- **Karma**: Para testes.
 
+## **Funcionalidades do Projeto**
+
+1. **Cadastro de Dados Pessoais**: Coleta de informações como nome, telefone, data de nascimento e CPF.
+2. **Cadastro de Dados Residenciais**: Coleta de informações como endereço, bairro, cidade, estado e CEP.
+3. **Cadastro de Dados Profissionais**: Coleta de informações sobre a profissão, empresa e salário.
+4. **Validação de Formulários**: Cada campo do formulário possui validação, como telefone, CPF, e-mail e salário.
+5. **Geração de PDF**: Após o preenchimento do formulário, o usuário pode gerar um PDF com os dados inseridos.
+6. **Navegação por Etapas**: O cadastro é dividido em etapas (dados pessoais, dados residenciais, dados profissionais) utilizando um **stepper** do Angular Material.
+
+## **Passos para Rodar a Aplicação**
+
+### **Pré-requisitos**
+Antes de começar, é necessário ter o **Node.js** instalado na sua máquina. Você pode verificar se o Node.js está instalado rodando o comando:
+
+```bash
+node -v
+```
+**obs**: Foi utilizado a versão `v20.10.0`
+## 1. Clonar o Repositório
+
+  Clone este repositório para sua máquina local:
+```bash
+git clone git@github.com:marmute360/register-form.git
+```
+## 2. Instalar as Dependências
+
+  Navegue até o diretório do projeto e instale as dependências do Node.js:
+```bash
+cd seu-repositorio
+npm install
+```
+
+## 3. Rodar a Aplicação
+
+  Depois de instalar as dependências, você pode rodar a aplicação localmente com o seguinte comando:
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**A aplicação estará disponível em http://localhost:4200/.**
 
-## Code scaffolding
+## Testes
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Este projeto inclui testes automatizados utilizando Jasmine e Karma.
 
-```bash
-ng generate component component-name
-```
+Rodar os Testes
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
+Para rodar os testes, execute o seguinte comando:
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+Isso irá abrir o Karma e rodar todos os testes do projeto.
 
-For end-to-end (e2e) testing, run:
 
-```bash
-ng e2e
-```
+## Deploy
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Este projeto foi hospedado utilizando o Vercel. Você pode visualizar a aplicação no seguinte link:
 
-## Additional Resources
+**https://register-form-mu-nine.vercel.app**
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Como Funciona o Gerenciamento de Estado com NgRx
+
+A aplicação utiliza o **NgRx** para gerenciar o estado de forma centralizada. As ações e reducers são usados para manipular os dados dos formulários de cadastro:
+
+- Ações: Definem o que está sendo feito (ex: `setPersonalData`, `setResidentialData`).
+
+- Reducers: Manipulam o estado da aplicação com base nas ações.
+
+- Selectors: Permitem que a aplicação leia o estado de forma eficiente.
