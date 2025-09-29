@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { IProfessional } from '../interfaces/professional.interface';
+import { IviaCep } from '../../../interfaces/viacep.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -11,8 +11,8 @@ export class CepService {
 
   constructor(private http: HttpClient) {}
 
-  buscarPorCep(cep: string): Observable<any> {
-    return this.http.get<any>(`${this.cepApiUrl}${cep}/json/`);
+  buscarPorCep(cep: string): Observable<IviaCep> {
+    return this.http.get<IviaCep>(`${this.cepApiUrl}${cep}/json/`);
   }
 
 }

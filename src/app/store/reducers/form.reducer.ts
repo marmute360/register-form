@@ -4,38 +4,46 @@ import { IProfessional } from '../../interfaces/professional.interface';
 import { IResidencial } from '../../interfaces/residential.interface';
 import { Ipersonal } from '../../interfaces/personal.interface';
 
+export interface FormSection<T> {
+  data: T;
+  valid: boolean;
+}
+
 export interface FormState {
-  personalData: Ipersonal;
-  residentialData: IResidencial;
-  professionalData: IProfessional;
+  personalData: FormSection<Ipersonal>;
+  residentialData: FormSection<IResidencial>;
+  professionalData: FormSection<IProfessional>;
   error: any;
 }
 
 export const initialState: FormState = {
-  personalData: { fullName: '', phone: '', bornDate: '', cpf: '' },
-  residentialData: { street: '', cep: '', district: '', city: '', state: '' },
-  professionalData: { professionName: '', company: '', wage: 0 },  
+  personalData: { data: { fullName: '', phone: '', bornDate: '', cpf: '' }, valid: false },
+  residentialData: { data: { street: '', cep: '', district: '', city: '', state: '' }, valid: false },
+  professionalData: { data: { professionName: '', company: '', wage: '' }, valid: false },  
   error: null
 };
+
 export const formReducer = createReducer(
   initialState,
-  on(FormActions.setPersonalData, (state, { personalData }) => ({
-    ...state,
-    personalData: personalData
-  })),  
   
-  on(FormActions.setProfessionalData, (state, { professionalData }) => ({
+  on(FormActions.setPersonalData, (state, { personalData, valid }) => ({
     ...state,
-    professionalData: professionalData
+    personalData: { data: personalData, valid }
   })),
 
-  on(FormActions.setResidentialData, (state, residentialData) => ({
+  on(FormActions.setResidentialData, (state, { residentialData, valid }) => ({
     ...state,
-    residentialData: residentialData
+    residentialData: { data: residentialData, valid }
   })),
+
+  on(FormActions.setProfessionalData, (state, { professionalData, valid }) => ({
+    ...state,
+    professionalData: { data: professionalData, valid }
+  })),
+
   on(FormActions.loadCepFailure, (state, { error }) => ({
     ...state,
     error
-  })),
+  }))
 );
 

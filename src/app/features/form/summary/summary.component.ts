@@ -12,6 +12,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Ipersonal } from '../../../interfaces/personal.interface';
 import { IResidencial } from '../../../interfaces/residential.interface';
 import { IProfessional } from '../../../interfaces/professional.interface';
+import { combineLatest } from 'rxjs';
+import { selectPersonalData, selectProfessionalData, selectResidentialData } from '../../../store/selectors/form.selector';
 
 export interface AppState {
   form: FormState; 
@@ -41,11 +43,16 @@ export class SummaryComponent implements OnInit {
   constructor(private store: Store<AppState>) {}
 
   ngOnInit(): void {
-    this.store.select('form').subscribe(state => {
-      this.personalData = state.personalData;
-      this.residentialData = state.residentialData;
-      this.professionalData = state.professionalData;
+    combineLatest([
+      this.store.select(selectPersonalData),
+      this.store.select(selectResidentialData),
+      this.store.select(selectProfessionalData)
+    ]).subscribe(([personal, residential, professional]) => {
+      this.personalData = personal;
+      this.residentialData = residential;
+      this.professionalData = professional;
     });
+
   }
 
 exportToPDF() {

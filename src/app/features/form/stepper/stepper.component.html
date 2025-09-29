@@ -1,0 +1,160 @@
+<div class="form-container">
+  <mat-horizontal-stepper [linear]="true" #stepper="matHorizontalStepper" class="stepper">
+    
+    <!-- Etapa 1 - Dados Pessoais -->
+    <mat-step [stepControl]="personalDataControl" class="stepper__step">
+      <form [formGroup]="personalDataControl" class="stepper__form">
+        <ng-template matStepLabel class="stepper__step-header">
+          Dados Pessoais
+        </ng-template>
+
+        <mat-form-field>
+          <mat-label>Nome Completo</mat-label>
+          <input matInput formControlName="fullName">
+          @if (errorHandling('personalData','fullName','required')) {
+            <mat-error>Nome <b>obrigatório</b></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Telefone</mat-label>
+          <input matInput formControlName="phone"
+                 [value]="personalDataControl.get('phone')?.value | mask:'(00) 00000-0000'">
+          @if (errorHandling('personalData','phone','required')) {
+            <mat-error>Telefone <b>obrigatório</b></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Data de Nascimento</mat-label>
+          <input matInput formControlName="bornDate"
+                 [value]="personalDataControl.get('bornDate')?.value | mask:'00/00/0000'">
+          @if (errorHandling('personalData','bornDate','required')) {
+            <mat-error>Data de Nascimento <b>obrigatória</b></mat-error>
+          }
+          @if (errorHandling('personalData','bornDate','borndateInvalid')) {
+            <mat-error>Data de Nascimento <b>inválida</b></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>CPF</mat-label>
+          <input matInput formControlName="cpf"
+                 [value]="personalDataControl.get('cpf')?.value | mask:'000.000.000-00'">
+          @if (errorHandling('personalData','cpf','required')) {
+            <mat-error>CPF <b>obrigatório</b></mat-error>
+          }
+        </mat-form-field>
+
+        <div class="stepper__actions">
+          <button mat-button (click)="nextStep(stepper)" [disabled]="!personalDataControl.valid" class="stepper__button">
+            Próximo
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- Etapa 2 - Dados Residenciais -->
+    <mat-step [stepControl]="residentialDataControl" class="stepper__step">
+      <form [formGroup]="residentialDataControl" class="stepper__form">
+        <ng-template matStepLabel class="stepper__step-header">
+          Informações Residenciais
+        </ng-template>
+
+        <mat-form-field>
+          <mat-label>CEP</mat-label>
+          <input matInput formControlName="cep"
+                 [value]="residentialDataControl.get('cep')?.value | mask:'00000-000'"
+                 (blur)="onCepChange()">
+          @if (errorHandling('residentialData','cep','required')) {
+            <mat-error>CEP <b>obrigatório</b></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Endereço</mat-label>
+          <input matInput formControlName="street">
+          @if (errorHandling('residentialData','street','required')) {
+            <mat-error>Endereço <b>obrigatório</b></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Bairro</mat-label>
+          <input matInput formControlName="district">
+          @if (errorHandling('residentialData','district','required')) {
+            <mat-error>Bairro <b>obrigatório</b></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Cidade</mat-label>
+          <input matInput formControlName="city">
+          @if (errorHandling('residentialData','city','required')) {
+            <mat-error>Cidade <b>obrigatória</b></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Estado</mat-label>
+          <input matInput formControlName="state">
+          @if (errorHandling('residentialData','state','required')) {
+            <mat-error>Estado <b>obrigatório</b></mat-error>
+          }
+        </mat-form-field>
+
+        <div class="stepper__actions">
+          <button mat-button (click)="nextStep(stepper)" [disabled]="!residentialDataControl.valid" class="stepper__button">
+            Próximo
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- Etapa 3 - Dados Profissionais -->
+    <mat-step [stepControl]="professionalDataControl" class="stepper__step">
+      <form [formGroup]="professionalDataControl" class="stepper__form">
+        <ng-template matStepLabel class="stepper__step-header">
+          Informações Profissionais
+        </ng-template>
+
+        <mat-form-field>
+          <mat-label>Profissão</mat-label>
+          <mat-select formControlName="professionName">
+            @for (profession of professions(); track profession.professionName) {
+              <mat-option [value]="profession.professionName">
+                {{ profession.professionName }}
+              </mat-option>
+            }
+          </mat-select>
+          @if (errorHandling('professionalData','professionName','required')) {
+            <mat-error>Profissão <b>obrigatória</b></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Empresa</mat-label>
+          <input matInput formControlName="company">
+          @if (errorHandling('professionalData','company','required')) {
+            <mat-error>Empresa <b>obrigatória</b></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Salário</mat-label>
+          <input matInput formControlName="wage"
+                 [value]="professionalDataControl.get('wage')?.value | mask:'R$ 0.000,00'">
+          @if (errorHandling('professionalData','wage','required')) {
+            <mat-error>Salário <b>obrigatório</b></mat-error>
+          }
+        </mat-form-field>
+
+        <div class="stepper__actions">
+          <button mat-button (click)="nextStep(stepper)" [disabled]="!professionalDataControl.valid" class="stepper__button">
+            Concluir Cadastro
+          </button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-horizontal-stepper>
+</div>

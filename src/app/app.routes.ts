@@ -1,13 +1,15 @@
 import { Routes } from '@angular/router';
+import { SummaryGuard } from './core/guards/summary.guard';
 
 export const routes: Routes = [
   {
     path: 'form',
-    loadComponent: () => import('./components/form/stepper/stepper.component').then(m => m.StepperComponent) 
+    loadComponent: () => import('./features/form/stepper/stepper.component').then(m => m.StepperComponent) 
   },
   {
     path: 'summary',
-    loadComponent: () => import('./components/form/summary/summary.component').then(m => m.SummaryComponent) 
+    canActivate:[SummaryGuard],
+    loadComponent: () => import('./features/form/summary/summary.component').then(m => m.SummaryComponent) 
   },
   {
     path: '**',

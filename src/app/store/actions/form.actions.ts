@@ -3,6 +3,7 @@ import { IResidencial } from '../../interfaces/residential.interface';
 import { IProfessional } from '../../interfaces/professional.interface';
 import { Ipersonal } from '../../interfaces/personal.interface';
 
+// ---- RESIDENTIAL ----
 export const loadCep = createAction(
   '[Form] Load Cep',
   props<{ cep: string }>()
@@ -10,7 +11,7 @@ export const loadCep = createAction(
 
 export const setResidentialData = createAction(
   '[Form] Set Residential Data',
-  props<IResidencial>()
+  props<{ residentialData: IResidencial; valid: boolean }>()
 );
 
 export const loadCepFailure = createAction(
@@ -18,11 +19,12 @@ export const loadCepFailure = createAction(
   props<{ error: any }>()
 );
 
-export const loadPersonalData = createAction('[Form] Load Personal data');
+// ---- PERSONAL ----
+export const loadPersonalData = createAction('[Form] Load Personal Data');
 
 export const setPersonalData = createAction(
-    '[Form] Set Personal data',
-    props<{personalData: Ipersonal}>()
+  '[Form] Set Personal Data',
+  props<{ personalData: Ipersonal; valid: boolean }>()
 );
 
 export const loadPersonalDataFailure = createAction(
@@ -30,11 +32,12 @@ export const loadPersonalDataFailure = createAction(
   props<{ error: any }>()
 );
 
-export const loadProfessionalData = createAction('[Form] Load Professional data');
+// ---- PROFESSIONAL ----
+export const loadProfessionalData = createAction('[Form] Load Professional Data');
 
 export const setProfessionalData = createAction(
-    '[Form] Set Professional data',
-    props<{professionalData: IProfessional}>()
+  '[Form] Set Professional Data',
+  props<{ professionalData: IProfessional; valid: boolean }>()
 );
 
 export const loadProfessionalDataFailure = createAction(

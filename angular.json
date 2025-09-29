@@ -34,8 +34,8 @@
             "styles": [
               "@angular/material/prebuilt-themes/magenta-violet.css",
               "src/styles.scss",
-              "src/app/components/form/stepper/stepper.component.scss",
-              "src/app/components/form/summary/summary.component.scss"
+              "src/app/features/form/stepper/stepper.component.scss",
+              "src/app/features/form/summary/summary.component.scss"
 
             ],
             "scripts": [
