@@ -16,7 +16,7 @@ Este projeto foi desenvolvido para **gestão de cadastros** de informações pes
 1. **Cadastro de Dados Pessoais**: Coleta de informações como nome, telefone, data de nascimento e CPF.
 2. **Cadastro de Dados Residenciais**: Coleta de informações como endereço, bairro, cidade, estado e CEP.
 3. **Cadastro de Dados Profissionais**: Coleta de informações sobre a profissão, empresa e salário.
-4. **Validação de Formulários**: Cada campo do formulário possui validação, como telefone, CPF, e-mail e salário.
+4. **Validação de Formulários**: Cada campo do formulário possui validação, como telefone, CPF, e-mail e salário(utilizado guard para só acessar a tela quando todas as informações obrigatórias estiverem válidas).
 5. **Geração de PDF**: Após o preenchimento do formulário, o usuário pode gerar um PDF com os dados inseridos.
 6. **Navegação por Etapas**: O cadastro é dividido em etapas (dados pessoais, dados residenciais, dados profissionais) utilizando um **stepper** do Angular Material.
 
